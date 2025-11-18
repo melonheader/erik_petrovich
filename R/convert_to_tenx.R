@@ -4,8 +4,11 @@ if (!requireNamespace("renv", quietly = TRUE)) {
 }
 if (file.exists("renv")) {
   renv::load()
-} else {
+}
+if (file.exists("renv.lock")) {
   renv::restore()
+} else {
+  message("No renv.lock file found!")
 }
 ##
 set.seed(42)

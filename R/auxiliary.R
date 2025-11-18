@@ -11,7 +11,7 @@ downloadables <- list(
     ),
     list(
       url = "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE198864&format=file&file=GSE198864%5Flung%5Fcombined%5Fall%2Erds%2Egz",
-      dest = file.path("data", "data\GSE198864_bronchial_organoids.rds.gz"),
+      dest = file.path("data", "GSE198864_bronchial_organoids.rds.gz"),
       type = "https"
     ),
     list(
@@ -23,11 +23,8 @@ downloadables <- list(
 
 check_n_download <- function(files_to_download) {
   if (!dir.exists(file.path("data", "annot"))) dir.create(file.path("data", "annot"), recursive = TRUE)
-  pb <- txtProgressBar(min = 0, max = length(files_to_download), style = 1)
-  
   for (i in seq_along(files_to_download)) {
     file_info <- files_to_download[[i]]
-    
     if (!file.exists(file_info$dest)) {
       tryCatch({
         if (requireNamespace("curl", quietly = TRUE)) {
@@ -48,11 +45,10 @@ check_n_download <- function(files_to_download) {
         message(sprintf("Error with %s: %s", file_info$dest, e$message))
       })
     }
-    
-    setTxtProgressBar(pb, i)
+    else {
+      message(paste0(file_info$dest, " is already there"))
+    }
   }
-  
-  close(pb)
   message("Download process completed!")
 }
 
